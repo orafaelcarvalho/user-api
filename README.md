@@ -1,6 +1,6 @@
 # User API - Golang Hexagonal Architecture
 
-[![Go Version](https://img.shields.io/badge/Go-1.21+-00ADD8?style=flat&logo=go)](https://golang.org)
+[![Go Version](https://img.shields.io/badge/Go-1.25+-00ADD8?style=flat&logo=go)](https://golang.org)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 Uma API RESTful completa em Go seguindo princípios SOLID, arquitetura hexagonal (ports and adapters), com testes unitários e suporte a concorrência.
@@ -147,7 +147,7 @@ user-api/
 
 ### Pré-requisitos
 
-- Go 1.21 ou superior
+- Go 1.25 ou superior
 - Git
 
 ### Passos
@@ -470,7 +470,17 @@ Este projeto está sob a licença MIT. Veja o arquivo [LICENSE](LICENSE) para ma
 
 Desenvolvido seguindo as melhores práticas de desenvolvimento em Go.
 
-## 📚 Referências
+## � Atualizações Recentes
+
+### v2.0 - Outubro 2025
+- ⬆️ **Upgrade para Go 1.25**: Atualizado da versão 1.21 para 1.25
+- 📦 **Dependências atualizadas**: 
+  - `google/uuid`: v1.4.0 → v1.6.0
+  - `gorilla/mux`: mantido na v1.8.1 (versão mais recente)
+- 🐛 **Correções de bugs**: Corrigidos testes de concorrência
+- 🔧 **Dockerfile atualizado**: Base image atualizada para `golang:1.25-alpine`
+
+## �📚 Referências
 
 - [Clean Architecture - Robert C. Martin](https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html)
 - [Hexagonal Architecture - Alistair Cockburn](https://alistair.cockburn.us/hexagonal-architecture/)
