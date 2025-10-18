@@ -2,6 +2,7 @@ package memory
 
 import (
 	"context"
+	"fmt"
 	"sync"
 	"testing"
 
@@ -81,10 +82,10 @@ func TestUserRepository_FindByEmail(t *testing.T) {
 
 func TestUserRepository_FindAll(t *testing.T) {
 	repo := NewUserRepository()
-	
+
 	user1, _ := entities.NewUser("User 1", "user1@example.com")
 	user2, _ := entities.NewUser("User 2", "user2@example.com")
-	
+
 	repo.Create(context.Background(), user1)
 	repo.Create(context.Background(), user2)
 
@@ -155,35 +156,38 @@ func TestUserRepository_Delete(t *testing.T) {
 func TestUserRepositoryConcurrency(t *testing.T) {
 	repo := NewUserRepository()
 	var wg sync.WaitGroup
-	
+
 	// Criar múltiplos usuários concorrentemente
 	for i := 0; i < 100; i++ {
 		wg.Add(1)
 		go func(index int) {
 			defer wg.Done()
-			user, _ := entities.NewUser("User", "user"+string(rune(index))+"@example.com")
+			user, err := entities.NewUser("User", fmt.Sprintf("user%d@example.com", index))
+			if err != nil {
+				return
+			}
 			repo.Create(context.Background(), user)
 		}(i)
 	}
-	
+
 	wg.Wait()
-	
+
 	// Verificar que todos os usuários foram criados
 	users, _ := repo.FindAll(context.Background())
 	if len(users) != 100 {
 		t.Errorf("Expected 100 users, got %d", len(users))
 	}
-	
+
 	// Ler e atualizar concorrentemente
 	for _, user := range users {
 		wg.Add(2)
-		
+
 		// Read
 		go func(id string) {
 			defer wg.Done()
 			repo.FindByID(context.Background(), id)
 		}(user.ID)
-		
+
 		// Update
 		go func(u *entities.User) {
 			defer wg.Done()
@@ -191,6 +195,6 @@ func TestUserRepositoryConcurrency(t *testing.T) {
 			repo.Update(context.Background(), u)
 		}(user)
 	}
-	
+
 	wg.Wait()
 }

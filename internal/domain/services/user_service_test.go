@@ -3,6 +3,7 @@ package services
 import (
 	"context"
 	"errors"
+	"fmt"
 	"testing"
 
 	"github.com/user-api/internal/domain/entities"
@@ -306,8 +307,8 @@ func TestUserServiceConcurrency(t *testing.T) {
 	// Criar usuários concorrentemente
 	for i := 0; i < 10; i++ {
 		go func(index int) {
-			name := "User " + string(rune(index))
-			email := "user" + string(rune(index)) + "@example.com"
+			name := fmt.Sprintf("User %d", index)
+			email := fmt.Sprintf("user%d@example.com", index)
 			_, err := service.CreateUser(context.Background(), name, email)
 			if err != nil {
 				errors <- err
